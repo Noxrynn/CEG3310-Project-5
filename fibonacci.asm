@@ -18,7 +18,70 @@
         ADD R0, R0, R1
         ST R0, INPUT_N
 
+        LD R0, INPUT_N
+        ADD R6, R6, #-1
+        STR R0, R6, #0
+
+        JSR FIB
+
+        ADD R6, R6, #1
+
         HALT
+
+FIB
+        ADD R6, R6, #-1
+        STR R7, R6, #0
+
+        ADD R6, R6, #-1
+        STR R5, R6, #0
+
+        ADD R5, R6, #0
+
+        LDR R0, R5, #2
+
+        BRz FIB_BASE
+
+        ADD R1, R0, #-1
+        BRz FIB_BASE
+
+        ADD R0, R0, #-1
+        ADD R6, R6, #-1
+        STR R0, R6, #0
+
+        JSR FIB
+
+        ADD R6, R6, #1
+
+        ADD R6, R6, #-1
+        STR R0, R6, #0
+
+        LDR R0, R5, #2
+        ADD R0, R0, #-2
+
+        ADD R6, R6, #-1
+        STR R0, R6, #0
+
+        JSR FIB
+
+        ADD R6, R6, #1
+
+        LDR R1, R6, #0
+        ADD R6, R6, #1
+
+        ADD R0, R0, R1
+        BR FIB_RETURN
+
+FIB_BASE
+        LDR R0, R5, #2
+
+FIB_RETURN
+        LDR R5, R6, #0
+        ADD R6, R6, #1
+
+        LDR R7, R6, #0
+        ADD R6, R6, #1
+
+        RET
 
 PROMPT      .STRINGZ "Please enter a number n: "
 ASCII_ZERO  .FILL x0030
