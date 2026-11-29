@@ -25,6 +25,47 @@
         JSR FIB
 
         ADD R6, R6, #1
+        ST R0, FIB_RESULT
+
+        LEA R0, RESULT_START
+        PUTS
+
+        LD R0, INPUT_N
+        LD R1, ASCII_ZERO
+        ADD R0, R0, R1
+        OUT
+
+        LEA R0, RESULT_MIDDLE
+        PUTS
+
+        LD R0, FIB_RESULT
+        AND R1, R1, #0
+
+TENS_LOOP
+        ADD R2, R0, #-10
+        BRn TENS_DONE
+
+        ADD R0, R2, #0
+        ADD R1, R1, #1
+        BR TENS_LOOP
+
+TENS_DONE
+        ADD R3, R0, #0
+
+        ADD R1, R1, #0
+        BRz PRINT_ONES
+
+        LD R2, ASCII_ZERO
+        ADD R0, R1, R2
+        OUT
+
+PRINT_ONES
+        LD R2, ASCII_ZERO
+        ADD R0, R3, R2
+        OUT
+
+        LD R0, NEWLINE
+        OUT
 
         HALT
 
@@ -88,5 +129,10 @@ ASCII_ZERO  .FILL x0030
 STACK_TOP   .FILL xF000
 INPUT_CHAR  .BLKW 1
 INPUT_N     .BLKW 1
+FIB_RESULT  .BLKW 1
+RESULT_START    .STRINGZ "F("
+RESULT_MIDDLE   .STRINGZ ") = "
+NEWLINE         .FILL x000A
+
 
 .END
